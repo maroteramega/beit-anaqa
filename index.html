@@ -819,7 +819,12 @@ function applySite(t){SITE=t||null;if(!t)return;
  var p1=t.p1||"",p2=t.p2||"";if(p1||p2){var a1=p1||"01037667853",a2=p2||"01112558000",ph=document.querySelector(".ph2");if(ph)ph.innerHTML='للطلب والاستفسار: <a href="tel:'+esc(a1)+'">'+esc(a1)+'</a>·<a href="tel:'+esc(a2)+'">'+esc(a2)+'</a>';document.querySelectorAll('a[href^="tel:"]').forEach(function(a){if(!a.closest(".ph2"))a.href="tel:"+a1})}
  var _soc=document.querySelectorAll(".soc a"),_any=0;for(var _i=0;_i<_soc.length;_i++){if(_soc[_i].getAttribute("href"))_any=1}if(!_any){var _s2=document.querySelector(".soc"),_f=document.querySelector(".flw");if(_s2)_s2.hidden=true;if(_f)_f.hidden=true}
  var yi=document.querySelectorAll("#yi span");if(t.intro1&&yi[0])yi[0].textContent=t.intro1;if(t.intro2&&yi[1])yi[1].textContent=t.intro2;var nn=document.querySelectorAll("main .blk .hh .n");if(t.n1&&nn[0])nn[0].textContent=t.n1;if(t.n2&&nn[1])nn[1].textContent=t.n2;
- TX=t.tx||null;applyTx(document.body);watchTx()}
+ TX=t.tx||null;applyTx(document.body);watchTx();
+ try{document.querySelectorAll(".addedTxt").forEach(function(e){e.remove()})}catch(e){}
+ try{document.querySelectorAll("[data-pvhidden]").forEach(function(e){e.style.display="";e.removeAttribute("data-pvhidden")})}catch(e){}
+ if(t.del){try{Object.keys(t.del).forEach(function(k){if(!t.del[k])return;var els=document.querySelectorAll('[data-tk="'+k+'"]');for(var i=0;i<els.length;i++){els[i].style.display="none";els[i].setAttribute("data-pvhidden","1")}})}catch(e){}}
+ if(t.added){try{var A=Array.isArray(t.added)?t.added:Object.keys(t.added).map(function(k){return t.added[k]});A.forEach(function(a){if(!a||!a.text)return;var el=null;try{if(a.after)el=document.querySelector('[data-tk="'+a.after+'"]');if(!el&&a.sel)el=document.querySelector(a.sel)}catch(e){}if(!el||!el.parentNode)return;var p=document.createElement("p");p.className="addedTxt";p.textContent=a.text;p.style.cssText="margin:8px 0;font-size:15px;line-height:1.8;color:inherit;text-align:inherit";el.parentNode.insertBefore(p,el.nextSibling)})}catch(e){}}
+}
 
 var SYN={abayas:"عباية عبايات abaya abayas عباه",evening:"سواريه سوارية evening",hijab:"طرحة طرح حجاب شال خمار hijab scarf",dresses:"فستان فساتين dress gown",sets:"طقم أطقم set suit",bags:"شنطة شنط حقيبة حقائب bag bags handbag",acc:"إكسسوار اكسسوارات accessory accessories"};
 function nrm(t){return String(t||"").toLowerCase().replace(/[\u064B-\u065F\u0670\u0640]/g,"").replace(/[أإآ]/g,"ا").replace(/ى/g,"ي").replace(/ة/g,"ه").replace(/[٠-٩]/g,function(d){return "٠١٢٣٤٥٦٧٨٩".indexOf(d)}).replace(/[^a-z0-9\u0600-\u06FF\- ]+/g," ").replace(/\s+/g," ").trim()}
