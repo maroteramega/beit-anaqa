@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>صورة التحويل | بيت الأناقة والجمال</title>
+<style>
+html,body{margin:0;padding:0;background:#0b0b0c;color:#f6efe0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif}
+.wrap{max-width:920px;margin:0 auto;padding:18px}
+h1{font-size:17px;font-weight:800;margin:6px 0 14px;color:#d4af37}
+img{width:100%;height:auto;border-radius:12px;border:1px solid #2b2b2f;display:block;background:#141416}
+.msg{margin-top:14px;font-size:14px;color:#a89b7c;line-height:1.8}
+a.btn{display:inline-block;margin-top:14px;background:#d4af37;color:#0b0b0c;text-decoration:none;font-weight:800;padding:11px 18px;border-radius:10px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>صورة التحويل — بيت الأناقة والجمال</h1>
+<div id="box" class="msg">بيحمّل الصورة…</div>
+</div>
+<script>
+(function(){
+  var key=(location.hash||"").replace(/^#/,"").trim();
+  var box=document.getElementById("box");
+  if(!/^[a-z0-9]{16,64}$/i.test(key)){box.textContent="اللينك مش كامل. اطلبي من المحل يبعتلك اللينك تاني.";return}
+  var url="https://majnoon-a3785-default-rtdb.europe-west1.firebasedatabase.app/majnoon/abaya/shots/"+encodeURIComponent(key)+".json";
+  fetch(url,{cache:"no-store"}).then(function(r){return r.json()}).then(function(v){
+    if(!v||typeof v!=="string"){box.textContent="مفيش صورة محفوظة على اللينك ده.";return}
+    var im=document.createElement("img");im.alt="صورة التحويل";im.src=v;
+    box.innerHTML="";box.appendChild(im);
+    var a=document.createElement("a");a.className="btn";a.href=v;a.download="transfer.jpg";a.textContent="تنزيل الصورة";
+    box.appendChild(a);
+  }).catch(function(){box.textContent="مش قادر أجيب الصورة دلوقتي. جرّبي تحديث الصفحة."});
+})();
+</script>
+</body>
+</html>
