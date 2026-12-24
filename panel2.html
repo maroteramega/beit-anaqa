@@ -41,10 +41,12 @@ button.g{background:none;border:1px solid #55555c;color:#f1ece0}button.d{backgro
 .galr{background:#232329;border:1px solid #45454d;border-radius:10px;padding:7px 8px;margin-top:6px}
 .galr .ghd{display:flex;align-items:center;gap:8px;justify-content:space-between;margin-bottom:6px}
 .gthumbs{display:flex;gap:8px;flex-wrap:wrap}
-.gth{width:64px}
-.gth img{width:64px;height:82px;object-fit:cover;border-radius:8px;border:1px solid #55555c;display:block;background:#141416}
-.gth .gop{display:flex;gap:4px;margin-top:3px}
+.gth{width:72px}
+.gth img{width:72px;height:92px;object-fit:cover;border-radius:8px;border:1px solid #55555c;display:block;background:#141416}
+.gth .gop{display:flex;gap:4px;margin-top:5px}
 .gth .gop button{flex:1;padding:1px 0;font-size:12px;line-height:1.5}
+.gth .gadl{height:34px;border-radius:999px;background:#c62828;color:#fff;border:1px solid #e0554d;font-size:17px;font-weight:900;line-height:1;display:flex;align-items:center;justify-content:center;padding:0;box-shadow:0 1px 0 rgba(0,0,0,.35)}
+.gth .gadl:active{background:#9c1c1c}
 </style></head><body><div class="w">
 <a class="so" href="https://beit-anaqa.pages.dev/" target="_blank" rel="noopener">فتح الموقع ↗</a>
 <h1>بيت الأناقة والجمال · لوحة التحكم</h1>
@@ -143,7 +145,7 @@ function prodCard(id){var p=S.products[id];var hM=!!(PREV[id]||THUMB[id]||HAS[id
  "<div class='cvs' data-cvs='"+esc(id)+"'>"+(p.colors||[]).slice(1).map(function(c,i){var ci=i+1,k=id+"__c"+(ci+1),hC=!!(PREV[k]||THUMB[k]||HAS[k]);return "<div class='cvr' data-i='"+ci+"'><span class='cvn'>"+esc(c)+"</span><input class='cvz' value=\""+esc((p.csizes&&p.csizes[ci])||"")+"\" placeholder='مقاسات "+esc(c)+" (اختياري)'><label class='s'><input type='file' class='cvf' hidden><span class='g s'>"+(hC?"تغيير صورة اللون":"صورة اللون")+"</span></label>"+(hC?"<img class='cvp' data-img='"+esc(k)+"' src='"+(PREV[k]||THUMB[k]||BLANK)+"' alt=''>":"")+"<button class='g s cvd'"+(hC?"":" hidden")+">مسح</button></div>"}).join("")+"</div>"+
 "<div class='gals' data-gals='"+esc(id)+"'>"+((p.colors&&p.colors.length)?p.colors:[""]).map(function(c,ci){var g=(p.gal&&p.gal[ci])||[];return "<div class='galr' data-ci='"+ci+"'>"+
  "<div class='ghd'><span class='cvn'>صور إضافية — "+esc(c||"الصورة الأساسية")+"</span><label class='s'><input type='file' class='gaf' accept='image/*' hidden><span class='g s'>+ صورة</span></label></div><div class='mut' style='font-size:11px;margin:-2px 0 6px'>الصورة الأساسية فوق، والصور الزيادة هنا. كل صورة ليها × بتشيلها لوحدها من غير ما تأثر على الباقي.</div>"+
- (g.length?"<div class='gthumbs'>"+g.map(function(k,gi){return "<div class='gth' data-k='"+esc(k)+"' data-gi='"+gi+"'><img data-img='"+esc(k)+"' src='"+(PREV[k]||THUMB[k]||BLANK)+"' alt=''><div class='gop'><button class='g s gaup'>↑</button><button class='g s gadn'>↓</button><button class='g s gadl' title='امسح الصورة دي لوحدها' style='color:#ff7b7b;font-weight:800'>×</button></div></div>"}).join("")+"</div>":"<div class='mut' style='font-size:12px'>مفيش صور زيادة للون ده — الصورة الأساسية بس.</div>")+
+ (g.length?"<div class='gthumbs'>"+g.map(function(k,gi){return "<div class='gth' data-k='"+esc(k)+"' data-gi='"+gi+"'><img data-img='"+esc(k)+"' src='"+(PREV[k]||THUMB[k]||BLANK)+"' alt=''><div class='gop'><button class='g s gadl' title='امسح الصورة دي لوحدها' aria-label='امسح الصورة دي لوحدها'>✕</button></div></div>"}).join("")+"</div>":"<div class='mut' style='font-size:12px'>مفيش صور زيادة للون ده — الصورة الأساسية بس.</div>")+
  "</div>"}).join("")+"</div>"+
  "<div class='r' style='margin-top:6px'><label class='s'><input type='file' class='pf' accept='image/*' hidden><span class='g' style='display:inline-block;border:1px solid #55555c;border-radius:9px;padding:9px 14px;cursor:pointer'>"+(hM?"تغيير الصورة":"إضافة صورة")+"</span></label><button class='g s pdi'"+(hM?"":" hidden")+">مسح الصورة الأساسية</button><select class='ps'>"+secOptsOne(p.sec)+"</select><label class='s'><input type='checkbox' class='ph'"+(p.hidden?" checked":"")+"> مخفي</label><button class='d s pd'>حذف</button></div></div>"}
 function cardNode(id){var t=document.createElement("div");t.innerHTML=prodCard(id);return t.firstChild}
