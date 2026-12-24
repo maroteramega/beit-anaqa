@@ -697,13 +697,14 @@ function sendOrder(){
   var T=total(),bd=bundDisc(),dc=discAmt(T.t),wv=whLive()&&USEW,wd=wv&&WH.prize!=="ship"?Math.round(T.t*(+WH.prize)/100):0;
   var fin=(T.t===0&&T.miss)?null:(T.t-bd-dc-wd);
   var AL="23456789ABCDEFGHJKMNPQRSTUVWXYZ",oid="YB-";for(var q=0;q<4;q++)oid+=AL.charAt(Math.floor(Math.random()*AL.length));
-  var m="طلب جديد من موقع بيت الأناقة والجمال\n\n"+L.map(function(c){return "• "+c.name+" | مقاس "+c.size+" | لون "+c.color+" | عدد "+c.q+(c.price==null?"":" | "+c.price*c.q+" جنيه")}).join("\n")+
+  var _cod=function(c){var _p=S.products[c.id]||{};return _p.code?(" | كود "+_p.code):""};
+  var m="طلب جديد من موقع بيت الأناقة والجمال\n\n"+L.map(function(c){return "• "+c.name+_cod(c)+" | مقاس "+c.size+" | لون "+c.color+" | عدد "+c.q+(c.price==null?"":" | "+c.price*c.q+" جنيه")}).join("\n")+
    "\n\n"+(bd?"خصم الطقم: - "+bd+" جنيه\n":"")+(dc?"كود خصم: "+DISC.code+" (- "+dc+" جنيه)\n":"")+(wd?"كود العجلة: "+WH.code+" ("+whLabel(WH.prize)+") (- "+wd+" جنيه)\n":"")+(wv&&USEW&&WH.prize==="ship"?"كود العجلة: "+WH.code+" (شحن مجاني)\n":"")+"الإجمالي: "+(T.t===0&&T.miss?"السعر يتأكد مع المحل":(T.t-bd-dc-wd)+" جنيه"+(T.miss?" (+ قطع سعرها يتأكد)":""))+
    "\n\nالاسم: "+n+"\nالموبايل: "+p+(p2?"\nموبايل تاني: "+p2:"")+"\nالعنوان: "+a;
   var rec={ts:Date.now(),status:"new",name:n,phone:p,phone2:p2,address:a,mode:"order",deposit:"",price:fin==null?"":fin,
     product:L.map(function(c){return c.name+(c.q>1?" ×"+c.q:"")}).join(" + "),
     productId:L[0].id,size:L.map(function(c){return c.size}).join("، "),color:L.map(function(c){return c.color}).join("، "),
-    items:L.map(function(c){return {id:c.id,name:c.name,size:c.size,color:c.color,q:c.q,price:c.price}}),shot:"data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",code:oid};
+    items:L.map(function(c){return {id:c.id,name:c.name,prodCode:(S.products[c.id]||{}).code||"",size:c.size,color:c.color,q:c.q,price:c.price}}),prodCodes:L.map(function(c){return (S.products[c.id]||{}).code||""}).filter(Boolean).join("، "),shot:"data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",code:oid};
   var w=null;try{w=window.open("https://wa.me/"+SHOP_WA+"?text="+encodeURIComponent(m),"_blank")}catch(e){}
   if(!w){try{location.href="https://wa.me/"+SHOP_WA+"?text="+encodeURIComponent(m)}catch(e){}}
   decStock(L.map(function(c){return {id:c.id,q:c.q}}));
@@ -754,8 +755,8 @@ function openReserve(p,C){
     if(!shot){toast("ارفعي صورة التحويل الأول");return}
     var _stq=stockOf(S.products[p.id]);if(_stq!==null&&_stq<1){toast("القطعة دي خلصت");return}
     var AL="23456789ABCDEFGHJKMNPQRSTUVWXYZ",mk=function(){var o="BA-";for(var q=0;q<4;q++)o+=AL.charAt(Math.floor(Math.random()*AL.length));return o},id=mk();
-    var rec={ts:Date.now(),status:"new",name:n,phone:ph,product:pn,productId:p.id,size:zz,color:cc,deposit:dep,mode:mode,price:tot==null?"":tot,shot:shot};
-    var msg=(mode==="full"?"دفع كامل من موقع بيت الأناقة والجمال":"حجز جديد بعربون من موقع بيت الأناقة والجمال")+"\n\nالقطعة: "+pn+"\nالمقاس: "+zz+"\nاللون: "+cc+"\n"+(mode==="full"?"المبلغ المدفوع (كامل): ":"العربون: ")+dep+" جنيه\n\nالاسم: "+n+"\nالموبايل: "+ph;
+    var rec={ts:Date.now(),status:"new",name:n,phone:ph,product:pn,productId:p.id,prodCode:(S.products[p.id]||{}).code||"",size:zz,color:cc,deposit:dep,mode:mode,price:tot==null?"":tot,shot:shot};
+    var msg=(mode==="full"?"دفع كامل من موقع بيت الأناقة والجمال":"حجز جديد بعربون من موقع بيت الأناقة والجمال")+"\n\nالقطعة: "+pn+((S.products[p.id]||{}).code?(" (كود "+S.products[p.id].code+")"):"")+"\nالمقاس: "+zz+"\nاللون: "+cc+"\n"+(mode==="full"?"المبلغ المدفوع (كامل): ":"العربون: ")+dep+" جنيه\n\nالاسم: "+n+"\nالموبايل: "+ph;
     var key="";try{var ar=new Uint8Array(20);crypto.getRandomValues(ar);key=Array.prototype.map.call(ar,function(x){return ("0"+x.toString(16)).slice(-2)}).join("")}catch(e){key=(Math.random().toString(36).slice(2)+Math.random().toString(36).slice(2)+Date.now().toString(36)).slice(0,32)}
     var link=location.href.split("#")[0].replace(/[^\/]*$/,"")+"s/#"+key;
     rec.shotKey=key;
