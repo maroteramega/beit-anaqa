@@ -956,10 +956,11 @@ function girlSvg(k,h){var cx=64,sh=18+6*k,c=22*k,wv=17*k,hp=24*k,F=function(n){r
 function colorSizes(p,i){var cs=p.csizes||[],v=cs[i];if(Array.isArray(v))v=v.filter(function(x){return String(x).trim()});else if(typeof v==="string"&&v.trim())v=v.split(/[,،]/).map(function(x){return x.trim()}).filter(Boolean);else v=null;return (v&&v.length)?v:(p.sizes||[])}
 function colorImg(id,i){return i>0?id+"__c"+(i+1):id}
 var NOIMG={};
-function galKeys(p){var out=[];var g=p&&p.gal;if(!g)return out;var arr=Array.isArray(g)?g:Object.keys(g).sort(function(a,b){return a-b}).map(function(k){return g[k]});arr.forEach(function(a){if(Array.isArray(a)){a.forEach(function(k){if(k&&out.indexOf(k)<0)out.push(k)})}else if(a&&out.indexOf(a)<0)out.push(a)});return out}
+function dedupeGroup(a){a=(a||[]).filter(Boolean);if(a.length>1&&a.length%2===0)a=a.filter(function(_,i){return i%2===0});return a}
+function galKeys(p){var out=[];var g=p&&p.gal;if(!g)return out;var arr=Array.isArray(g)?g:Object.keys(g).sort(function(a,b){return a-b}).map(function(k){return g[k]});arr.forEach(function(a){var grp=Array.isArray(a)?dedupeGroup(a):(a?[a]:[]);grp.forEach(function(k){if(k&&out.indexOf(k)<0)out.push(k)})});return out}
 function imgIdFor(pid){try{if(NOIMG[pid]){var k=fbKey(pid);if(k)return k}}catch(e){}return pid}
 function fbKey(id){var p=(typeof S!=='undefined'&&S&&S.products)?S.products[id]:null;if(!p)return "";var ks=galKeys(p);for(var i=0;i<ks.length;i++){if(!NOIMG[ks[i]])return ks[i]}return ""}
-function colorGal(p,i){var a=[colorImg(p.id,i)],g=(p.gal&&p.gal[i])||[];if(g&&!Array.isArray(g))g=Object.keys(g).sort(function(x,y){return x-y}).map(function(k){return g[k]});if(Array.isArray(g))a=a.concat(g.filter(Boolean));var out=a.filter(function(k){return !NOIMG[k]});return out.length?out:[a[0]]}
+function colorGal(p,i){var a=[colorImg(p.id,i)],g=(p.gal&&p.gal[i])||[];if(g&&!Array.isArray(g))g=Object.keys(g).sort(function(x,y){return x-y}).map(function(k){return g[k]});if(Array.isArray(g))a=a.concat(dedupeGroup(g));var out=a.filter(function(k){return !NOIMG[k]});return out.length?out:[a[0]]}
 function curSizes(p){var i=(p.colors||[]).indexOf(sel&&sel.color);return colorSizes(p,i<0?0:i)}
 function sizeKind(p,z0){var k=kindOf(p),z=z0||p.sizes||[];if(k==="shoes")return z.some(function(s){return /^\d{2}(\.\d)?$/.test(String(s).trim())})?"shoe":"";if(["inner","outer","bottom"].indexOf(k)<0)return "";return z.some(function(s){return szTok(s).some(function(t){return szIdx(t)>=0})})?"cloth":""}
 function sizeOk(p){if(!FT.size.on||p.badge==="out")return false;if(sizeKind(p,p.sizes))return true;var ok=false;(p.colors||[]).forEach(function(c,i){if(!ok&&sizeKind(p,colorSizes(p,i)))ok=true});return ok}
