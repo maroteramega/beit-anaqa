@@ -503,7 +503,7 @@ function render(){
   var secs=orderSecs(S.sections.filter(function(s){return !s.hidden}));
   $("#chips").innerHTML=secs.map(function(s){return "<button class='chip' data-s='"+esc(s.id)+"'>"+esc(s.name)+"</button>"}).join("");
   $("#catGrid").innerHTML=secs.map(function(s){var ps=secProducts(s.id),cover=ps.filter(function(p){return p.badge!=="out"})[0]||ps[0],ids=(CYC_SECS[s.id]||CYC_NAMES.test(s.name||""))?ps.map(function(p){return p.id}).join(","):"";
-    return "<div class='cat' data-s='"+esc(s.id)+"' data-ids='"+esc(ids)+"'><div class='ph' "+(cover?"data-img='"+esc(cover.id)+"'":"")+"><span class='y'>ب</span></div><div class='t'>"+esc(s.name)+"<small>"+ps.length+" قطعة</small></div></div>"}).join("");
+    return "<div class='cat' data-s='"+esc(s.id)+"' data-ids='"+esc(ids)+"'><div class='ph' "+(cover?"data-img='"+esc(cover.id)+"'":"")+"><span class='y'>ب</span></div><div class='t'>"+esc(s.name)+"<small>"+ps.length+" منتجات</small></div></div>"}).join("");
   var _empty=!secs.length&&!allProducts().length;
   var _cats=document.getElementById("cats");if(_cats)_cats.style.display=_empty?"none":"";
   var _ch=document.getElementById("chips");if(_ch)_ch.style.display=_empty?"none":"";
@@ -516,7 +516,7 @@ function render(){
   var NI=showNw?3:2;
   $("#secs").innerHTML=secs.map(function(s,si){
     var ps=secProducts(s.id),n=si+NI;
-    return "<section class='blk' id='s-"+esc(s.id)+"' data-sec='"+esc(s.id)+"'><div class='hh'><span class='n'>"+(n<10?"0":"")+n+"</span><h2 data-secname='"+esc(s.id)+"'>"+esc(s.name)+(s.sub?"<small class='ssub'>"+esc(s.sub)+"</small>":"")+"</h2><span class='c'>"+ps.length+" قطعة</span></div>"+(ps.length?"<div class='grid'>"+ps.map(function(p,i){return cardHtml(p,i%4)}).join("")+"</div>":"<div class='empty'>قريبًا</div>")+"</section>";
+    return "<section class='blk' id='s-"+esc(s.id)+"' data-sec='"+esc(s.id)+"'><div class='hh'><span class='n'>"+(n<10?"0":"")+n+"</span><h2 data-secname='"+esc(s.id)+"'>"+esc(s.name)+(s.sub?"<small class='ssub'>"+esc(s.sub)+"</small>":"")+"</h2><span class='c'>"+ps.length+" منتجات</span></div>"+(ps.length?"<div class='grid'>"+ps.map(function(p,i){return cardHtml(p,i%4)}).join("")+"</div>":"<div class='empty'>قريبًا</div>")+"</section>";
   }).join("");
   $$(".chip,.cat").forEach(function(c){c.onclick=function(){var e=document.getElementById("s-"+c.dataset.s);if(e)e.scrollIntoView({behavior:"smooth"})}});
   $$(".card").forEach(function(c){c.onclick=function(e){if(e.target.closest(".hrt"))return;openProd(c.dataset.id)};io.observe(c);tilt(c)});
