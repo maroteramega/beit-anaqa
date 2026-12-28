@@ -873,7 +873,7 @@ function doSearch(){
   if(!on){box.innerHTML="";return}
   var toks=q.split(" ").filter(Boolean),secName={};S.sections.forEach(function(x){secName[x.id]=x.name});
   var hits=allProducts().filter(function(p){
-    var hay=nrm([p.name,secName[p.sec],(p.colors||[]).join(" "),(p.sizes||[]).join(" "),SYN[p.sec]||"",p.badge==="new"?"جديد new":"",p.badge==="out"?"خلص":""].join(" ")),words=hay.split(" ");
+    var hay=nrm([p.name,p.code||"",String(p.code||"").replace(/[^0-9a-z\u0600-\u06FF]/gi,""),secName[p.sec],(p.colors||[]).join(" "),(p.sizes||[]).join(" "),SYN[p.sec]||"",p.badge==="new"?"جديد new":"",p.badge==="out"?"خلص":""].join(" ")),words=hay.split(" ");
     return toks.every(function(t){return tokOk(t,hay,words)})
   }).sort(function(a,b){return (a.badge==="out")-(b.badge==="out")});
   box.innerHTML=hits.length?"<div class='sinfo'>"+hits.length+" نتيجة</div><div class='grid'>"+hits.map(function(p,i){return cardHtml(p,i%4)}).join("")+"</div>":"<div class='empty'>مفيش نتيجة لـ \u201c"+esc($("#sq").value.trim())+"\u201d. جرّبي كلمة تانية زي \u201cبلوفر\u201d أو \u201cشنطة\u201d أو كود زي P-01.</div>";
