@@ -15,7 +15,11 @@ button{font-family:inherit;cursor:pointer;border:0;border-radius:9px;padding:9px
 button.g{background:none;border:1px solid #55555c;color:#f1ece0}button.d{background:#8b2d2d;color:#fff}button.ok{background:#3a8f4f;color:#fff}
 .tabs{display:flex;gap:6px;overflow-x:auto;margin-bottom:12px;position:sticky;top:0;background:#17171a;padding:8px 0;z-index:5}
 .tabs button{flex:none;background:none;border:1px solid #44444b;color:#c9c2b0}.tabs button.on{background:#f2a516;color:#17171a;border-color:#f2a516}
-.r{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.r>*{flex:1;min-width:90px}.r>.s{flex:none}
+.r{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.prz{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}
+.prz .pfd{flex:1 1 150px;min-width:150px;display:block}
+.prz .pfl{display:block;font-size:12px;font-weight:700;color:#a9a49a;margin:0 2px 5px}
+.prz .pfd input,.prz .pfd select{margin-bottom:0}.r>*{flex:1;min-width:90px}.r>.s{flex:none}
 .pr{display:flex;gap:10px;margin-bottom:10px}.pr .im{width:84px;height:112px;flex:none;border-radius:10px;background:#17171a;border:1px dashed #55555c;display:flex;align-items:center;justify-content:center;overflow:hidden;color:#777;font-size:12px;text-align:center}
 .pr .im img{width:100%;height:100%;object-fit:cover}.pr .f{flex:1}
 .bar{position:fixed;bottom:0;left:0;right:0;background:#222226;border-top:1px solid #38383e;padding:10px 14px;display:flex;gap:10px;align-items:center;justify-content:center;z-index:9}
@@ -149,7 +153,7 @@ function secOpts(sel){return S.sections.map(function(s){return"<option value='"+
 function szStrip(p,ci){var zs=szListOf(p,ci);if(!zs.length)return "";var q=(p.szqty&&Array.isArray(p.szqty[ci]))?p.szqty[ci]:[];
   return "<div class='szq' data-ci='"+ci+"'><span class='szl'>مقاسات "+esc((p.colors||[])[ci]||"")+":</span>"+zs.map(function(z,j){var v=(q[j]!=null&&q[j]!=="")?q[j]:"";return "<label class='szc'><span>"+esc(z)+"</span><input class='szqi' data-si='"+j+"' type='number' inputmode='numeric' min='0' value=\""+esc(v)+"\" placeholder='0'></label>"}).join("")+"</div>"}
 function prodCard(id){var p=S.products[id];var hM=!!(PREV[id]||THUMB[id]||HAS[id]);return"<div class='card' data-id='"+esc(id)+"'><div class='pr'><div class='f'>"+
- "<input class='pn' value=\""+esc(p.name)+"\" placeholder='اسم القطعة'><input class='pcod' value=\""+esc(p.code||"")+"\" placeholder='كود القطعة (اختياري)' style='direction:ltr;letter-spacing:.08em;font-weight:700'><div class='r'><input class='pp' type='number' inputmode='numeric' min='0' value='"+esc(p.price)+"' placeholder='السعر بعد الخصم (جنيه)'><input class='po' type='number' inputmode='numeric' min='0' value='"+esc(p.old==null?"":p.old)+"' placeholder='السعر قبل الخصم'><select class='pb'><option value='avail'"+(p.badge==="avail"?" selected":"")+">متاح</option><option value='new'"+(p.badge==="new"?" selected":"")+">جديد</option><option value='out'"+(p.badge==="out"?" selected":"")+">خلص</option></select></div></div></div>"+
+ "<input class='pn' value=\""+esc(p.name)+"\" placeholder='اسم القطعة'><input class='pcod' value=\""+esc(p.code||"")+"\" placeholder='كود القطعة (اختياري)' style='direction:ltr;letter-spacing:.08em;font-weight:700'><div class='prz'><label class='pfd'><span class='pfl'>السعر بعد الخصم (الحالي)</span><input class='pp' type='number' inputmode='numeric' min='0' value='"+esc(p.price)+"' placeholder='0'></label><label class='pfd'><span class='pfl'>السعر قبل الخصم</span><input class='po' type='number' inputmode='numeric' min='0' value='"+esc(p.old==null?"":p.old)+"' placeholder='اختياري'></label><label class='pfd'><span class='pfl'>الحالة</span><select class='pb'><option value='avail'"+(p.badge==="avail"?" selected":"")+">متاح</option><option value='new'"+(p.badge==="new"?" selected":"")+">جديد</option><option value='out'"+(p.badge==="out"?" selected":"")+">خلص</option></select></label></div></div></div>"+
  "<div class='r' style='margin-top:6px'><input class='pqty' type='number' inputmode='numeric' min='0' value=\""+esc(p.qty==null?"":p.qty)+"\" placeholder='الكمية المتاحة (فاضي = غير محدود)'></div>"+
  "<textarea class='pdsc' rows='2' placeholder='وصف (بيظهر تحت المنتج في الموقع)'>"+esc(p.desc||"")+"</textarea>"+
  (hM?"<div class='pv'><img data-img='"+esc(id)+"' src='"+(PREV[id]||THUMB[id]||BLANK)+"' alt=''></div>":"")+
