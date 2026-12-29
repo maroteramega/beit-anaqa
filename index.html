@@ -460,7 +460,7 @@ function stockOf(p){var _cs=(p&&p.colors)||[];if(p&&p.szqty&&(Array.isArray(p.sz
 function colorAvail(p,color){var q=colorStock(p,color);return q===null||q>0}
 function anyColorAvail(p){var cs=p.colors||[];if(!cs.length)return stockOf(p)===null||stockOf(p)>0;for(var i=0;i<cs.length;i++){if(colorAvail(p,cs[i]))return true}return false}
 function soldOut(p){if(!p)return false;if(p.badge==="out")return true;if(Array.isArray(p.cqty)&&p.cqty.length)return !anyColorAvail(p);var s=stockOf(p);return s!==null&&s<=0}
-function cntLbl(n){n=+n||0;if(n===1)return "منتج واحد";if(n===2)return "منتجان";if(n>=3&&n<=10)return n+" منتجات";if(n>10)return n+" منتجًا";return "0 منتج"}
+function cntLbl(n){return (+n||0)+" منتج"}
 function stockTxt(p){var s=stockOf(p);if(s===null)return "";return s<=0?"خلصت":"متوفر "+s}
 function stockLine(p){var s=stockOf(p),t=stockTxt(p);if(!t)return "";var c=(s!==null&&s<=0)?"var(--bad)":"var(--ok)";return "<div class='stk' style='font-size:12px;font-weight:700;color:"+c+";margin-top:2px'>"+esc(t)+"</div>"}
 function stockLineColor(p,color){var hasC=Array.isArray(p&&p.cqty)&&p.cqty.length>0;var q=colorStock(p,color);if(!hasC)return stockLine(p);if(q===null)return "";var t=q<=0?("خلص لون "+color):("متوفر "+q+" من لون "+color);var c=(q<=0)?"var(--bad)":"var(--ok)";return "<div class='stk' style='font-size:12px;font-weight:700;color:"+c+";margin-top:2px'>"+esc(t)+"</div>"}
@@ -876,7 +876,7 @@ function doSearch(){
     var hay=nrm([p.name,p.code||"",String(p.code||"").replace(/[^0-9a-z\u0600-\u06FF]/gi,""),secName[p.sec],(p.colors||[]).join(" "),(p.sizes||[]).join(" "),SYN[p.sec]||"",p.badge==="new"?"جديد new":"",p.badge==="out"?"خلص":""].join(" ")),words=hay.split(" ");
     return toks.every(function(t){return tokOk(t,hay,words)})
   }).sort(function(a,b){return (a.badge==="out")-(b.badge==="out")});
-  box.innerHTML=hits.length?"<div class='sinfo'>"+hits.length+" نتيجة</div><div class='grid'>"+hits.map(function(p,i){return cardHtml(p,i%4)}).join("")+"</div>":"<div class='empty'>مفيش نتيجة لـ \u201c"+esc($("#sq").value.trim())+"\u201d. جرّبي كلمة تانية زي \u201cبلوفر\u201d أو \u201cشنطة\u201d أو كود زي P-01.</div>";
+  box.innerHTML=hits.length?"<div class='sinfo'>"+(hits.length+" منتج")+"</div><div class='grid'>"+hits.map(function(p,i){return cardHtml(p,i%4)}).join("")+"</div>":"<div class='empty'>مفيش نتيجة لـ \u201c"+esc($("#sq").value.trim())+"\u201d. جرّبي كلمة تانية زي \u201cبلوفر\u201d أو \u201cشنطة\u201d أو كود زي P-01.</div>";
   $$(".card",box).forEach(function(c){c.classList.add("in");c.onclick=function(e){if(e.target.closest(".hrt"))return;openProd(c.dataset.id)};tilt(c)});
   $$(".card .hrt",box).forEach(function(b){b.onclick=function(e){e.stopPropagation();toggleFav(b.dataset.id)}});
   $$(".ph[data-img]",box).forEach(function(el){loadImg(el.dataset.img,el)});
